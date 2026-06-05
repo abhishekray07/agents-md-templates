@@ -97,7 +97,18 @@ Claude Code follows the same shape with `CLAUDE.md` (root + subdir files load on
 demand) and `.claude/rules/`. Use nesting to keep the root file short: push
 directory-specific conventions down into the directory that needs them.
 
-Source: [agents.md FAQ](https://agents.md/), [Anthropic — Memory](https://code.claude.com/docs/en/memory)
+Two nuances worth knowing. **Merge vs replace:** CLAUDE.md concatenates *every*
+file in the tree (additive); Codex concatenates too but takes **one file per
+directory** (`AGENTS.override.md` shadows `AGENTS.md` there). For plain `AGENTS.md`
+files with no overrides the result is identical — root→file concatenates, nearest
+wins. **The bridge doesn't nest:** Claude Code's directory walk keys off the
+`CLAUDE.md` filename, not `AGENTS.md`. A root `@AGENTS.md` import (or symlink)
+bridges only the root — a nested `services/api/AGENTS.md` won't auto-load in Claude
+unless that directory also has a `CLAUDE.md`. In a monorepo, drop a one-line
+`CLAUDE.md` containing `@AGENTS.md` in every package that ships its own `AGENTS.md`.
+See [compatibility.md](compatibility.md) for the full per-tool comparison.
+
+Source: [agents.md FAQ](https://agents.md/), [OpenAI Codex — AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), [Anthropic — Memory](https://code.claude.com/docs/en/memory)
 
 ---
 

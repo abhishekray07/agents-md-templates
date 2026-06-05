@@ -85,6 +85,16 @@ what an agent can't guess; leave out what it can.
 The decision rule: *would removing this line cause the agent to make a mistake?*
 If not, cut it. See **[principles.md](principles.md)** for the full reasoning.
 
+## Examples in the wild
+
+The format clicks fastest when you read real files next to your own stack. A few:
+
+- **[astral-sh/uv](https://github.com/astral-sh/uv/blob/main/AGENTS.md)** — ~20 lines. Proof that lean works.
+- **[openai/codex](https://github.com/openai/codex/blob/main/AGENTS.md)** — ~290 lines with explicit code-review rules. The reference.
+- **[apache/airflow](https://github.com/apache/airflow/blob/main/AGENTS.md)** — a monorepo with many *nested* `AGENTS.md` files (the pattern for large repos).
+
+See **[EXAMPLES.md](EXAMPLES.md)** for a dozen more — Next.js, Zed, LangChain, Prisma, cal.com, browser-use, OpenHands — plus curated awesome-lists.
+
 ## What's in this kit
 
 | Path | What it is |
@@ -101,6 +111,7 @@ If not, cut it. See **[principles.md](principles.md)** for the full reasoning.
 | `workflows/` | Tool-agnostic prompts + self-improvement loop |
 | `scripts/check.sh` | Verification harness — syntax, `setup.sh` dry-run, JSON, links |
 | `compatibility.md` | The full per-tool matrix: locations, formats, caps, sources |
+| `EXAMPLES.md` | Real `AGENTS.md` files from well-known repos, annotated |
 | `principles.md` | The research — why these patterns work |
 | `cheatsheet.md` | One-page reference |
 

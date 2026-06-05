@@ -53,6 +53,41 @@ Source: [agents.md](https://agents.md/), [Agentic AI Foundation](https://aaif.io
 
 ---
 
+## Hierarchy & nested files
+
+Every native-`AGENTS.md` tool supports **nested files** — a root `AGENTS.md` plus
+one inside each package — and resolves conflicts by **nearest-file-wins**. That
+much matches `CLAUDE.md`. The merge mechanics differ in the details:
+
+| | CLAUDE.md (Claude Code) | AGENTS.md (standard + Codex) |
+|---|---|---|
+| Nested files | root + parent dirs + subdirs | root + nested per package |
+| Merge | concatenates **all** discovered files (additive), root→cwd | concatenates root→cwd; **one file per directory** |
+| Per directory | loads `CLAUDE.md` *and* `CLAUDE.local.md` | picks one: `AGENTS.override.md` > `AGENTS.md` > fallback |
+| Load timing | ancestors at launch; subdir files load **on demand** | whole chain at startup (Codex) |
+| Conflict | nearest read last wins | nearest wins; chat prompt overrides all |
+| Combined cap | none (per-file <200 lines advised) | 32 KiB combined (Codex) |
+
+For the common case — plain `AGENTS.md` files, no overrides — the net result is the
+same as CLAUDE.md: everything from root down to your file concatenates and the
+closest wins. The divergence is the override/replace mechanism and the size cap.
+
+**It's tool-dependent.** "AGENTS.md hierarchy" isn't one behavior:
+
+- **Codex:** root→cwd concatenation, one file per directory, 32 KiB combined budget.
+- **Windsurf / Devin:** `AGENTS.md` is processed by the Rules engine — root-level =
+  always-on, subdirectory = auto-glob for that directory.
+- **Claude Code:** ⚠️ Claude's nesting keys off the **`CLAUDE.md` filename, not
+  `AGENTS.md`.** A root `@AGENTS.md` import (or `ln -s AGENTS.md CLAUDE.md`) bridges
+  only the **root**. A nested `services/api/AGENTS.md` will **not** auto-load in
+  Claude unless that directory also has a `CLAUDE.md`. In a monorepo, bridge each
+  subproject — drop a one-line `CLAUDE.md` containing `@AGENTS.md` in every package
+  that ships its own `AGENTS.md`.
+
+Source: [agents.md FAQ](https://agents.md/), [OpenAI Codex — AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), [Devin — Cascade rules](https://docs.devin.ai/desktop/cascade/memories), [Anthropic — Memory](https://code.claude.com/docs/en/memory)
+
+---
+
 ## Claude Code — `CLAUDE.md` (does NOT read AGENTS.md)
 
 This is the single most common misconception. **Claude Code reads `CLAUDE.md`,
