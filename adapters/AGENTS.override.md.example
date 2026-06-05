@@ -1,0 +1,31 @@
+# AGENTS.override.md (local, do not commit)
+
+Codex reads at most ONE instructions file per directory: if `AGENTS.override.md`
+exists, it **replaces** the `AGENTS.md` in that same directory — the committed
+`AGENTS.md` is ignored there. So this file is a full local *replacement* for that
+directory's guidance, not an additive tweak.
+
+Practical patterns:
+- Personal global override: `~/.codex/AGENTS.override.md` replaces your global `~/.codex/AGENTS.md`.
+- Subtree override: `services/payments/AGENTS.override.md` supersedes broader rules
+  for that subtree (the repo-root `AGENTS.md` still merges in from above).
+- If you put one beside the committed root `AGENTS.md`, copy in the parts you still
+  want — otherwise you lose them for that directory.
+
+Good uses, once you've accounted for the replace-semantics above:
+- Local paths: my Postgres runs on localhost:5433, not the default
+- Experiment flags: skip the slow integration suite, run `pytest -m "not slow"`
+- Personal preference: explain your reasoning before large refactors
+
+<!--
+Setup:
+  cp adapters/AGENTS.override.md.example AGENTS.override.md
+  echo "AGENTS.override.md" >> .gitignore   # already in this kit's .gitignore
+
+Per-directory discovery order: AGENTS.override.md > AGENTS.md > project_doc_fallback_filenames
+(only the first match in each directory is used). Files from different directories
+merge root->cwd, nearest wins; an explicit chat prompt overrides everything.
+Combined size budget: project_doc_max_bytes (default 32 KiB) — Codex stops adding
+files once the total is hit.
+Source: https://developers.openai.com/codex/guides/agents-md
+-->

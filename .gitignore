@@ -1,0 +1,11 @@
+# Local-only agent overrides (never commit these)
+AGENTS.override.md
+CLAUDE.local.md
+.aider.conf.yml.local
+
+# setup.sh backups
+*.bak
+
+# OS / editor cruft
+.DS_Store
+.omx/

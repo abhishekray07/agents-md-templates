@@ -1,0 +1,3 @@
+# Aider config — load AGENTS.md as always-on conventions.
+# Docs: https://aider.chat/docs/usage/conventions.html
+read: AGENTS.md

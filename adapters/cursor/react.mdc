@@ -1,0 +1,26 @@
+---
+description: React component conventions
+globs: src/components/**/*.tsx
+alwaysApply: false
+---
+
+- Server Components by default. Add `"use client"` only when you need state,
+  effects, or browser APIs.
+- Co-locate the component, its styles, and its test in the same folder.
+- Props are typed with an explicit `interface`, not inline object types.
+- Don't reach for a new UI library — use the existing design system.
+
+<!--
+This is a Cursor scoped rule (.mdc) — the kind of thing AGENTS.md can't express.
+Place it at .cursor/rules/react.mdc. The `globs` field auto-attaches it only when
+a matching file is open, so it costs nothing the rest of the time.
+
+Rule activation modes (set via frontmatter in Cursor):
+- alwaysApply: true            -> Always On
+- globs: <pattern>             -> Auto Attached when matching files are open
+- description only             -> Agent decides (Model Decision)
+- none of the above            -> Manual (@-mention to apply)
+
+Keep AGENTS.md as the source of truth for everything universal; use .mdc files
+only for Cursor-specific scoped activation.
+-->
